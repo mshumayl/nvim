@@ -1,0 +1,45 @@
+require("config.lazy")
+
+-- Settings
+vim.opt.number = true
+vim.opt.expandtab = true
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.smartindent = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.clipboard = "unnamedplus"
+
+-- Colorscheme
+vim.g.gruvbox_material_background = "hard"
+vim.cmd.colorscheme("gruvbox-material")
+
+-- Inline LSP diagnostics
+vim.diagnostic.config({
+  virtual_text = { spacing = 4, prefix = "~" },
+  signs = true,
+  underline = true,
+  update_in_insert = true,
+  severity_sort = true,
+})
+
+-- Telescope keymaps
+vim.keymap.set("n", "<leader>ff", require("telescope.builtin").find_files)
+vim.keymap.set("n", "<leader>fg", require("telescope.builtin").live_grep)
+
+-- Format
+vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
+
+-- LSP Navigation
+vim.keymap.set("n", "gd", vim.lsp.buf.definition)
+vim.keymap.set("n", "gr", vim.lsp.buf.references)
+vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
+vim.keymap.set("n", "gy", vim.lsp.buf.type_definition)
+
+-- Jump to next/previous diagnostic
+vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
+vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
+
+-- Clear search 
+vim.keymap.set('n', '<Esc>', ':noh<CR>', { noremap = true })
+
