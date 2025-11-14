@@ -10,10 +10,6 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.clipboard = "unnamedplus"
 
--- Colorscheme
-vim.g.gruvbox_material_background = "hard"
-vim.cmd.colorscheme("gruvbox-material")
-
 -- Inline LSP diagnostics
 vim.diagnostic.config({
   virtual_text = { spacing = 4, prefix = "~" },
