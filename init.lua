@@ -39,3 +39,6 @@ vim.keymap.set("n", "[d", vim.diagnostic.goto_prev)
 -- Clear search 
 vim.keymap.set('n', '<Esc>', ':noh<CR>', { noremap = true })
 
+-- gopls format
+vim.keymap.set('n', '<leader>fmt', vim.lsp.buf.format, { noremap = true })
+
