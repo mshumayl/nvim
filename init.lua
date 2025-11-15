@@ -42,3 +42,8 @@ vim.keymap.set('n', '<Esc>', ':noh<CR>', { noremap = true })
 -- gopls format
 vim.keymap.set('n', '<leader>fmt', vim.lsp.buf.format, { noremap = true })
 
+-- Refs/quickfix list
+vim.keymap.set('n', '<leader>qf', vim.diagnostic.setqflist, { noremap = true })
+vim.keymap.set('n', '<leader>co', ':copen<CR>', { noremap = true })
+vim.keymap.set('n', '<leader>cc', ':cclose<CR>', { noremap = true })
+
