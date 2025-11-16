@@ -1,3 +1,10 @@
+-- Disable Copilot for certain filetypes
+vim.g.copilot_filetypes = {
+    markdown = false,
+    racket = false,
+    scheme = false,
+}
+
 require("config.lazy")
 
 -- Settings
