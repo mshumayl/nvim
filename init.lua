@@ -47,3 +47,9 @@ vim.keymap.set('n', '<leader>qf', vim.diagnostic.setqflist, { noremap = true })
 vim.keymap.set('n', '<leader>co', ':copen<CR>', { noremap = true })
 vim.keymap.set('n', '<leader>cc', ':cclose<CR>', { noremap = true })
 
+-- Traverse buffer splits
+vim.keymap.set("n", "<C-h>", "<C-w>h", { noremap = true })
+vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true })
+vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true })
+vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true })
+
