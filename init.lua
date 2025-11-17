@@ -9,6 +9,7 @@ require("config.lazy")
 
 -- Settings
 vim.opt.number = true
+vim.opt.relativenumber = true
 vim.opt.expandtab = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
@@ -16,6 +17,7 @@ vim.opt.smartindent = true
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.clipboard = "unnamedplus"
+vim.opt.scrolloff = 9999
 
 -- Inline LSP diagnostics
 vim.diagnostic.config({
