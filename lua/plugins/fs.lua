@@ -4,19 +4,24 @@ return {
         config = function()
             require("telescope").setup({
                 defaults = {
-                hidden = true,
-                no_ignore = true,
-                layout_strategy = "vertical",
-                layout_config = {
-                    vertical = {
-                    prompt_position = "bottom",
-                        width = { padding = 0 },
-                        height = { padding = 0 },
-                        preview_height = 0.6,
+                    hidden = true,
+                    layout_strategy = "vertical",
+                    layout_config = {
+                        vertical = {
+                        prompt_position = "bottom",
+                            width = { padding = 0 },
+                            height = { padding = 0 },
+                            preview_height = 0.6,
+                        },
+                    },
+                    sorting_strategy = "ascending",
+                },
+                pickers = {
+                    find_files = {
+                        hidden = true,
+                        find_command = { "rg", "--files", "--hidden", "--no-ignore", "-g", "!.git" },
                     },
                 },
-                sorting_strategy = "ascending",
-              },
             })
         end
     },
