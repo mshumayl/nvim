@@ -51,6 +51,27 @@ vim.keymap.set('n', '<Esc>', ':noh<CR>', { noremap = true })
 -- gopls format
 vim.keymap.set('n', '<leader>fmt', vim.lsp.buf.format, { noremap = true })
 
+-- gopls format on save
+vim.api.nvim_create_autocmd("BufWritePre", {
+  pattern = "*.go",
+  callback = function()
+    vim.lsp.buf.format()
+  end,
+})
+
+-- gopls goimport
+vim.keymap.set("n", "<leader>i", function()
+    vim.lsp.buf.code_action({
+        context = {
+            only = { "source.organizeImports" },
+        },
+        apply = true,
+    })
+    end, { noremap = true })
+
+-- Center to cursor
+vim.keymap.set("", "<leader>z", "zz", { noremap = true })
+
 -- Refs/quickfix list
 vim.keymap.set('n', '<leader>qf', vim.diagnostic.setqflist, { noremap = true })
 vim.keymap.set('n', '<leader>co', ':copen<CR>', { noremap = true })
