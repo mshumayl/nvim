@@ -21,7 +21,13 @@ vim.opt.scrolloff = 9999
 
 -- Inline LSP diagnostics
 vim.diagnostic.config({
-  virtual_text = { spacing = 4, prefix = "~" },
+  virtual_text = {
+    spacing = 4,
+    prefix = "■",
+    format = function(diag)
+      return string.format("%s", diag.message)
+    end,
+  },
   signs = true,
   underline = true,
   update_in_insert = true,
@@ -82,4 +88,5 @@ vim.keymap.set("n", "<C-h>", "<C-w>h", { noremap = true })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true })
+
 
