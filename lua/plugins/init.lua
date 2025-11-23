@@ -5,5 +5,6 @@ return {
     require("plugins.fs"),
     require("plugins.ui"),
     require("plugins.keys"),
+    require("plugins.dap"),
 }
 
