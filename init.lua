@@ -18,6 +18,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.clipboard = "unnamedplus"
 vim.opt.scrolloff = 9999
+vim.opt.autoread = true
 
 -- Inline LSP diagnostics
 vim.diagnostic.config({
@@ -37,6 +38,7 @@ vim.diagnostic.config({
 -- Telescope keymaps
 vim.keymap.set("n", "<leader>ff", require("telescope.builtin").find_files)
 vim.keymap.set("n", "<leader>fg", require("telescope.builtin").live_grep)
+vim.keymap.set("n", "<leader>fr", require("telescope.builtin").resume)
 
 -- Format
 vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
@@ -46,6 +48,7 @@ vim.keymap.set("n", "gd", vim.lsp.buf.definition)
 vim.keymap.set("n", "gr", vim.lsp.buf.references)
 vim.keymap.set("n", "gi", vim.lsp.buf.implementation)
 vim.keymap.set("n", "gy", vim.lsp.buf.type_definition)
+vim.keymap.set("n", "K", vim.lsp.buf.hover)
 
 -- Jump to next/previous diagnostic
 vim.keymap.set("n", "]d", vim.diagnostic.goto_next)
